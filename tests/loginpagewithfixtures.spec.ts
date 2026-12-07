@@ -102,7 +102,7 @@ for (let row of CorrectExceltestdata) {
 let Jsontestdata = jsonHelper.readJson('src/data/logindata.json');
 for (let row of Jsontestdata) {
     test(`invalid Login with JSON data in Swag Labs - ${row.username} - ${row.password}`, async ({ loginPage }) => {
-        meta({ priority: 'P1', severity: 'critical', owner: 'Sawan', feature: 'Invalid Login', epic: 'Swag Labs Login', story: 'JSON Data Driven Testing' });
+        meta({ priority: 'P3', severity: 'critical', owner: 'Robin', feature: 'Invalid Login', epic: 'Swag Labs Login', story: 'JSON Data Driven Testing' });
         await log(`Test executed with JSON data - ${row.username} - ${row.password}`);
         await loginPage.doLoginSwagLabs(row.username, row.password);
         expect(await loginPage.isInvalidloginErrorMessageVisibleSwagLabs()).toBeTruthy();
